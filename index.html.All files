@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صانع الألقاب والأسماء المستعارة</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --card: #141826;
+      --card-2: #1b2134;
+      --text: #f4f6fb;
+      --muted: #9aa3b8;
+      --gold: #f5b942;
+      --accent: #7c5cff;
+      --accent-2: #22d3ee;
+      --success: #22c55e;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, rgba(124, 92, 255, 0.16), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(245, 185, 66, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 40px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 185, 66, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .input-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      background: var(--card-2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.15);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5b942, #e09618);
+      color: #11131a;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #7c5cff, #5b3df5);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .quick-actions .btn {
+      padding: 9px 13px;
+      font-size: 13px;
+      flex: 1;
+      min-width: 135px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab.active {
+      background: var(--gold);
+      color: #11131a;
+      border-color: var(--gold);
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .results-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .name-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .name-card:hover {
+      border-color: rgba(245, 185, 66, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .name-text {
+      font-size: 16px;
+      font-weight: 700;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+
+    .copy-btn {
+      background: var(--card-2);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.25);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #181d2e;
+      color: #fff;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">⚡ ألقاب فورية للألعاب والسوشيال</div>
+      <h1>صانع <span>الألقاب والأسماء</span> المستعارة</h1>
+      <p class="subtitle">اكتب اسمك واختر ألقاباً فخمة، غامضة، كوميدية، أو مزخرفة بضغطة زر</p>
+    </div>
+
+    <div class="input-box">
+      <div class="input-row">
+        <input
+          type="text"
+          id="nameInput"
+          placeholder="اكتب اسمك هنا (مثال: كريم، سارة، فهد)..."
+          maxlength="30"
+          value="كريم"
+        />
+        <button class="btn btn-gold" id="generateBtn">✨ ولّد الألقاب</button>
+      </div>
+
+      <div class="quick-actions">
+        <button class="btn btn-purple" id="shuffleBtn">🎲 تشكيلة عشوائية</button>
+        <button class="btn btn-outline" id="randomSampleBtn">🔄 اسم جاهز</button>
+        <button class="btn btn-outline" id="shareBtn">📤 تحدي الأصحاب</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">الكل</button>
+      <button class="tab" data-cat="kings">👑 ملوك وحروب</button>
+      <button class="tab" data-cat="shadow">🕶️ غامض وأكشن</button>
+      <button class="tab" data-cat="funny">😂 كوميدي وشعبي</button>
+      <button class="tab" data-cat="fancy">💎 زخرفة وألعاب</button>
+    </div>
+
+    <div class="section-title">
+      <span id="resultsCount">النتائج جاهزة للنسخ</span>
+      <span style="font-size: 12px;">اضغط "نسخ" لأي لقب</span>
+    </div>
+
+    <div class="results-grid" id="resultsGrid"></div>
+  </div>
+
+  <div class="toast" id="toast">تم النسخ إلى الحافظة!</div>
+
+  <script>
+    const samples = ["كريم", "فهد", "ليلى", "آدم", "سيف", "نور", "طارق", "ملك", "ياسين", "رؤى"];
+
+    const templates = {
+      kings: [
+        "السلطان {n}",
+        "إمبراطور {n}",
+        "ملك الميدان {n}",
+        "قائد الفرسان {n}",
+        "{n} فاتح القلاع",
+        "صقر الصحراء {n}",
+        "الأسد {n}",
+        "سيد التاج {n}",
+        "{n} حامي العرش",
+        "أمير الحرب {n}",
+        "البطل {n}",
+        "ملك النصر {n}"
+      ],
+      shadow: [
+        "شبح {n}",
+        "ظل الليل {n}",
+        "قنّاص {n}",
+        "{n} بلا رحمة",
+        "الزئير الصامت {n}",
+        "كاسر الحدود {n}",
+        "مجهول {n}",
+        "نصل {n}",
+        "العاصفة {n}",
+        "{n} في الظلام",
+        "صائد الأشباح {n}",
+        "الذئب الوحيد {n}"
+      ],
+      funny: [
+        "{n} بتاع كله",
+        "الأسطورة {n} بس بالرقة",
+        "{n} ومفيش أمل",
+        "عم {n} شخصياً",
+        "{n} على وضع الطيران",
+        "معلم {n} للمشويات",
+        "{n} رايق وبايعها",
+        "العبقري {n} في الكسل",
+        "{n} صاحب الفكرة المجنونة",
+        "أخطر {n} في القعدة",
+        "{n} ولسه صاحي",
+        "برنس {n} بتاع الشاي"
+      ],
+      fancy: [
+        "★彡[ {n} ]彡★",
+        "꧁༺ {n} ༻꧂",
+        "⚡ {n} ⚡",
+        "♛ {n} ♛",
+        "『 {n} 』",
+        "❖ {n} ❖",
+        "✦•┈••{ {n} }••┈•✦",
+        "꧁༒ {n} ༒꧂",
+        "么 {n} 么",
+        "☆°• {n} •°☆",
+        "🔥 {n} 🔥",
+        "༺✦ {n} ✦༻"
+      ]
+    };
+
+    let currentCat = "all";
+    let seedOffset = 0;
+
+    const nameInput = document.getElementById("nameInput");
+    const generateBtn = document.getElementById("generateBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const randomSampleBtn = document.getElementById("randomSampleBtn");
+    const shareBtn = document.getElementById("shareBtn");
+    const tabsEl = document.getElementById("tabs");
+    const resultsGrid = document.getElementById("resultsGrid");
+    const resultsCount = document.getElementById("resultsCount");
+    const toast = document.getElementById("toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1800);
+    }
+
+    function getCleanName() {
+      const val = nameInput.value.trim();
+      return val || "البطل";
+    }
+
+    function rotateArray(arr, offset) {
+      if (!arr.length) return [];
+      const shift = ((offset % arr.length) + arr.length) % arr.length;
+      return arr.slice(shift).concat(arr.slice(0, shift));
+    }
+
+    function buildItems() {
+      const name = getCleanName();
+      const cats = currentCat === "all"
+        ? ["kings", "shadow", "funny", "fancy"]
+        : [currentCat];
+
+      let items = [];
+      cats.forEach((cat, idx) => {
+        const list = rotateArray(templates[cat], seedOffset + idx);
+        const takeCount = currentCat === "all" ? 4 : list.length;
+        list.slice(0, takeCount).forEach((tpl) => {
+          items.push(tpl.replace(/\{n\}/g, name));
+        });
+      });
+
+      return items;
+    }
+
+    function render() {
+      const items = buildItems();
+      resultsGrid.innerHTML = "";
+      resultsCount.textContent = `تم توليد ${items.length} لقب لـ "${getCleanName()}"`;
+
+      items.forEach((text) => {
+        const card = document.createElement("div");
+        card.className = "name-card";
+
+        const span = document.createElement("div");
+        span.className = "name-text";
+        span.textContent = text;
+
+        const btn = document.createElement("button");
+        btn.className = "copy-btn";
+        btn.textContent = "نسخ";
+
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+          }
+          btn.textContent = "تم النسخ ✓";
+          btn.classList.add("copied");
+          showToast(`تم نسخ: ${text}`);
+          setTimeout(() => {
+            btn.textContent = "نسخ";
+            btn.classList.remove("copied");
+          }, 1400);
+        });
+
+        card.appendChild(span);
+        card.appendChild(btn);
+        resultsGrid.appendChild(card);
+      });
+    }
+
+    generateBtn.addEventListener("click", () => {
+      render();
+    });
+
+    nameInput.addEventListener("input", () => {
+      render();
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      seedOffset += Math.floor(Math.random() * 5) + 1;
+      render();
+      showToast("تم توليد تشكيلة جديدة!");
+    });
+
+    randomSampleBtn.addEventListener("click", () => {
+      const current = nameInput.value.trim();
+      const pool = samples.filter((s) => s !== current);
+      nameInput.value = pool[Math.floor(Math.random() * pool.length)];
+      seedOffset += 1;
+      render();
+    });
+
+    shareBtn.addEventListener("click", () => {
+      const name = getCleanName();
+      const firstTitle = buildItems()[0] || name;
+      const msg = encodeURIComponent(
+        `لقبي الجديد هو: ${firstTitle} 👑🔥\nجرّب طلع لقبك واسمك المستعار دلوقتي!`
+      );
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    });
+
+    tabsEl.addEventListener("click", (e) => {
+      const tab = e.target.closest(".tab");
+      if (!tab) return;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      currentCat = tab.dataset.cat;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
